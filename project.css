@@ -1,0 +1,171 @@
+main section[id] {
+  scroll-margin-top: 4rem;
+}
+
+main > .section > .container {
+  width: 100%;
+  min-width: 0;
+}
+
+.site-nav a {
+  white-space: nowrap;
+}
+
+.publication-status,
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.publication-status {
+  margin-bottom: 1.25rem;
+}
+
+.venue-badge,
+.review-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--background-primary);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.venue-badge {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.review-badge strong {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.publication-title {
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.project-name {
+  color: var(--primary-color);
+  white-space: nowrap;
+}
+
+.hero-summary {
+  max-width: 42rem;
+  margin: -0.65rem auto 1.5rem;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+}
+
+.hero-links .button:not(.is-dark) {
+  border-color: var(--border-color) !important;
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+}
+
+.hero-links .button:not(.is-dark):hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color);
+}
+
+.section-intro {
+  max-width: 49rem;
+  margin: 0 auto 1.25rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.figure-card figcaption,
+.card-note {
+  margin-top: 0.85rem;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.figure-card a {
+  display: block;
+  border-radius: var(--border-radius);
+}
+
+.split-figure {
+  margin: 0;
+}
+
+.dataset-table th:not(:first-child),
+.dataset-table td {
+  text-align: right;
+}
+
+.description-task {
+  grid-column: 1 / -1;
+}
+
+.compact-results .benchmark-table {
+  width: max-content;
+}
+
+.bibtex-header .title {
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 1024px) {
+  .hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pdf-card {
+    padding: 0.65rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .site-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .site-nav a {
+    padding: 0.35rem 0.25rem;
+    font-size: 0.8rem;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .hero-links .button {
+    width: auto;
+    margin: 0 !important;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  main section[id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero,
+  .section {
+    animation: none;
+  }
+}

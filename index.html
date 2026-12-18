@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MMA-MTU: Benchmarking Multi-Task Micro-Action Understanding</title>
+  <meta name="description" content="MMA-MTU benchmarks multimodal large language models on five micro-action understanding tasks across 11,180 untrimmed videos and 122,845 queries. Accepted at ICLR 2027.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MMA-MTU: Benchmarking Multi-Task Micro-Action Understanding">
+  <meta property="og:description" content="Five micro-action understanding tasks, 82 categories, and 122,845 queries across four video domains.">
+  <meta name="citation_title" content="MMA-MTU: Benchmarking Multi-Task Micro-Action Understanding">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
+  <meta name="citation_publication_date" content="2027">
+  <link rel="icon" href="static/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="project.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#overview">Overview</a>
+    <a href="#dataset">Dataset</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#results">Results</a>
+    <a href="#paper">Paper</a>
+    <a href="#BibTeX">BibTeX</a>
+  </nav>
+
+  <main>
+    <section class="hero publication-hero" aria-labelledby="project-title">
+      <div class="hero-body">
+        <div class="container is-max-widescreen has-text-centered">
+          <div class="publication-status">
+            <span class="venue-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Accepted at ICLR 2027</span>
+            <span class="review-badge">Review scores <strong>4 / 3 / 3</strong></span>
+          </div>
+          <h1 class="title is-1 publication-title" id="project-title">
+            <span class="project-name">MMA-MTU:</span>
+            Benchmarking Multi-Task Micro-Action Understanding
+          </h1>
+          <p class="hero-summary">A benchmark for how multimodal large language models recognize, reason about, locate, detect, and describe subtle movements in untrimmed videos.</p>
+          <div class="publication-links hero-links">
+            <a href="MA_Grounding_Benchmark_ICLR_2027_Rebuttal_Version.pdf" target="_blank" rel="noopener" class="button is-normal is-rounded is-dark">
+              <span class="icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper (PDF)</span>
+            </a>
+            <a href="#tasks" class="button is-normal is-rounded">
+              <span class="icon" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
+              <span>Benchmark Tasks</span>
+            </a>
+            <a href="https://lpynow.github.io/MMA-82-AIM/" class="button is-normal is-rounded">
+              <span class="icon" aria-hidden="true"><i class="fas fa-database"></i></span>
+              <span>MMA-82 Project</span>
+            </a>
+          </div>
+          <div class="stat-grid hero-stats">
+            <div class="stat-card"><strong>11,180</strong><span>Untrimmed videos</span></div>
+            <div class="stat-card"><strong>122,845</strong><span>Question-answer pairs</span></div>
+            <div class="stat-card"><strong>82</strong><span>Micro-action categories</span></div>
+            <div class="stat-card"><strong>4</strong><span>Video domains</span></div>
+            <div class="stat-card"><strong>5</strong><span>Tasks</span></div>
+            <div class="stat-card"><strong>12</strong><span>Subtasks</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="container is-max-widescreen">
+        <p class="section-kicker has-text-centered">Overview</p>
+        <h2 class="title is-3 has-text-centered">Understanding Micro-Actions in Video</h2>
+        <p class="section-intro">Brief, low-amplitude movements can differ by a change in direction, timing, or the body part involved. MMA-MTU builds on MMA-82-Det and uses shared videos and event annotations to test five complementary capabilities. Paired queries refer to the same events using either action labels or descriptions of visible movement.</p>
+        <figure class="figure-card">
+          <a href="figures/mma-mtu-overview.png" target="_blank" rel="noopener" aria-label="Open the full-size benchmark overview">
+            <img src="figures/mma-mtu-overview.png" width="2000" height="685" alt="Example queries for the five tasks alongside the motion-evidence-guided annotation pipeline">
+          </a>
+          <figcaption>Frame differences, optical flow, skeletons, and relative trajectories guide the annotation of fine-grained movement descriptions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="dataset">
+      <div class="container is-max-widescreen">
+        <p class="section-kicker has-text-centered">Dataset</p>
+        <h2 class="title is-3 has-text-centered">Four Domains and a Cross-Subject Split</h2>
+        <p class="section-intro">MMA-MTU covers 39,758 annotated action instances from laboratory interviews, psychiatric interviews, street interviews, and television programs. Of the 122,845 queries, 34,876 are label-free and paired with label-based counterparts.</p>
+        <div class="columns figure-columns">
+          <div class="column is-5">
+            <div class="data-summary-card">
+              <h3>Dataset Splits</h3>
+              <table class="mini-table dataset-table">
+                <thead>
+                  <tr><th scope="col">Split</th><th scope="col">Videos</th><th scope="col">QA Pairs</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Train</th><td>7,839</td><td>86,501</td></tr>
+                  <tr><th scope="row">Validation</th><td>2,127</td><td>22,681</td></tr>
+                  <tr><th scope="row">Test</th><td>1,214</td><td>13,663</td></tr>
+                </tbody>
+              </table>
+              <p class="card-note">The test set includes 3,920 label-free queries across four tasks. Its videos average 14.73 seconds.</p>
+            </div>
+          </div>
+          <div class="column">
+            <figure class="figure-card split-figure">
+              <a href="figures/mma-mtu-statistics.png" target="_blank" rel="noopener" aria-label="Open the full-size dataset statistics">
+                <img src="figures/mma-mtu-statistics.png" width="2000" height="875" loading="lazy" alt="Test-set query distribution by task and query type, question and answer lengths, and a description vocabulary word cloud">
+              </a>
+              <figcaption>The test set contains 13,663 queries. Grounding has the largest share, with 6,391 queries.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tasks">
+      <div class="container is-max-widescreen">
+        <p class="section-kicker has-text-centered">Benchmark Tasks</p>
+        <h2 class="title is-3 has-text-centered">From Recognition to Description</h2>
+        <div class="task-grid">
+          <article class="task-card">
+            <h3>Recognition</h3>
+            <p>Choose the fine-grained micro-action visible in a video or interval. Some queries constrain the choices to a body-level category.</p>
+            <ul class="insight-list">
+              <li>Video-level recognition</li>
+              <li>Coarse-category-constrained recognition</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <h3>Temporal Reasoning</h3>
+            <p>Answer yes or no about the order, overlap, or co-occurrence of micro-action events.</p>
+            <ul class="insight-list">
+              <li>Order reasoning</li>
+              <li>Overlap-aware reasoning</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <h3>Grounding</h3>
+            <p>Return every time interval that matches an action label, a movement description, or a co-occurrence query.</p>
+            <ul class="insight-list">
+              <li>Full-video grounding</li>
+              <li>Time-constrained grounding</li>
+              <li>Co-occurrence grounding</li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <h3>Detection</h3>
+            <p>Recover every matching event and report its action label, start time, and end time.</p>
+            <ul class="insight-list">
+              <li>Full-video detection</li>
+              <li>Constrained detection</li>
+            </ul>
+          </article>
+          <article class="task-card description-task">
+            <h3>Description</h3>
+            <p>Return the label, time interval, and natural-language description of how each matching action unfolds.</p>
+            <ul class="insight-list">
+              <li>Full-video description</li>
+              <li>Time-constrained description</li>
+              <li>Category-constrained description</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="results">
+      <div class="container is-max-widescreen">
+        <p class="section-kicker has-text-centered">Results</p>
+        <h2 class="title is-3 has-text-centered">Localizing Micro-Actions Remains Difficult</h2>
+        <p class="section-intro">The paper evaluates 36 proprietary and open-source multimodal models under a shared zero-shot protocol. The strongest reported scores for temporal reasoning, grounding, and detection show how differently models perform across these tasks.</p>
+        <div class="metric-grid">
+          <div><strong>66.62%</strong><span>Temporal Reasoning Accuracy</span></div>
+          <div><strong>26.65%</strong><span>Grounding Average R@1</span></div>
+          <div><strong>5.44%</strong><span>Detection Average mAP</span></div>
+        </div>
+        <div class="results-table-card">
+          <h3 id="sft-heading">Supervised Fine-Tuning on MMA-MTU</h3>
+          <p class="table-note">Fine-tuning Qwen3.5-4B on MMA-MTU improved the representative metrics below across all five tasks.</p>
+          <div class="table-scroll compact-results" tabindex="0" role="region" aria-labelledby="sft-heading">
+            <table class="benchmark-table">
+              <thead>
+                <tr><th scope="col">Task</th><th scope="col">Metric</th><th scope="col">Base</th><th scope="col">Fine-Tuned</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Recognition</th><td>Accuracy</td><td>30.65</td><td>59.98</td></tr>
+                <tr><th scope="row">Temporal Reasoning</th><td>Accuracy</td><td>64.12</td><td>86.46</td></tr>
+                <tr><th scope="row">Grounding</th><td>Average R@1</td><td>3.93</td><td>30.27</td></tr>
+                <tr><th scope="row">Detection</th><td>Average mAP</td><td>1.48</td><td>2.41</td></tr>
+                <tr><th scope="row">Description</th><td>CLIP Score</td><td>52.25</td><td>60.36</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure class="figure-card">
+          <a href="figures/mma-mtu-description.png" target="_blank" rel="noopener" aria-label="Open the full-size description example">
+            <img src="figures/mma-mtu-description.png" width="2000" height="1045" loading="lazy" alt="Five annotated micro-actions compared with predictions from three models on the same street-interview clip">
+          </a>
+          <figcaption>A description example compares ground-truth events with model predictions for the same 17-second clip. The predictions differ in the labels, timestamps, and movements they recover.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="emotion">
+      <div class="container is-max-desktop">
+        <div class="columns is-vcentered figure-columns">
+          <div class="column is-7">
+            <p class="section-kicker">Downstream Analysis</p>
+            <h2 class="title is-3">Micro-Actions as Emotion Cues</h2>
+            <p class="section-intro">A preliminary study evaluates six models on 80 videos spanning eight emotion categories. Adding predicted micro-action information improved emotion recognition more consistently when faces were masked.</p>
+          </div>
+          <div class="column">
+            <figure class="figure-card split-figure">
+              <a href="figures/mma-mtu-emotion.png" target="_blank" rel="noopener" aria-label="Open the full-size emotion recognition chart">
+                <img src="figures/mma-mtu-emotion.png" width="732" height="804" loading="lazy" alt="Emotion recognition accuracy for six models across five RGB, face-masked, and micro-action prediction input settings">
+              </a>
+              <figcaption>Emotion recognition accuracy across five input settings.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="paper">
+      <div class="container is-max-widescreen">
+        <h2 class="title is-3 has-text-centered">Paper</h2>
+        <p class="section-intro">The available PDF is the anonymous rebuttal version. <a href="MA_Grounding_Benchmark_ICLR_2027_Rebuttal_Version.pdf" target="_blank" rel="noopener">Open the PDF</a>.</p>
+        <div class="pdf-card">
+          <iframe src="MA_Grounding_Benchmark_ICLR_2027_Rebuttal_Version.pdf" class="pdf-frame" title="MMA-MTU paper, rebuttal version" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <div class="bibtex-header">
+          <h2 class="title is-3">BibTeX</h2>
+          <button class="copy-bibtex-btn" type="button" onclick="copyBibTeX()" aria-label="Copy BibTeX to clipboard">
+            <i class="fas fa-copy" aria-hidden="true"></i><span class="copy-text" aria-live="polite">Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex-code"><code>@misc{mmamtu2027,
+  title = {{MMA-MTU}: Benchmarking Multi-Task Micro-Action Understanding},
+  howpublished = {International Conference on Learning Representations (ICLR)},
+  year = {2027}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container has-text-centered content">
+      <p><a href="https://lpynow.github.io/MMA-82-AIM/">MMA-82 Project</a> &middot; Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a></p>
+    </div>
+  </footer>
+
+  <button class="scroll-to-top" type="button" onclick="scrollToTop()" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  </button>
+</body>
+</html>
