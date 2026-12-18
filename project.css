@@ -63,19 +63,11 @@ main > .section > .container {
 }
 
 .venue-medal {
-  display: inline-grid;
-  width: 1.4em;
-  height: 1.4em;
-  place-items: center;
-  border: 1px solid #cf9b57;
-  border-radius: 50%;
-  background: linear-gradient(150deg, #fff8e6, #f5d297);
-  color: #974426;
-  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 62%), var(--shadow-sm);
-}
-
-.venue-medal .fa-medal {
-  font-size: 0.68em;
+  display: block;
+  flex: 0 0 auto;
+  width: 1.1em;
+  height: 1.7em;
+  object-fit: cover;
 }
 
 .review-badge {
