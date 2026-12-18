@@ -17,11 +17,29 @@ main > .section > .container {
     linear-gradient(115deg, #faf8f2, var(--background-secondary));
 }
 
+.hero-lead {
+  display: grid;
+  grid-template-areas:
+    'copy visual'
+    'links links';
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem clamp(1.75rem, 3vw, 3.5rem);
+}
+
+.hero-copy {
+  grid-area: copy;
+}
+
 .publication-status,
 .hero-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
+}
+
+.hero-links {
+  grid-area: links;
 }
 
 .publication-status {
@@ -36,15 +54,28 @@ main > .section > .container {
 }
 
 .venue-badge {
-  gap: 0.6rem;
-  color: var(--primary-hover);
+  gap: 0.75rem;
+  color: #a64124;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-size: clamp(1.6rem, 2.85vw, 2.45rem);
   font-weight: 700;
+  line-height: 1.15;
 }
 
-.venue-badge .fa-award {
-  font-size: 0.9em;
+.venue-medal {
+  display: inline-grid;
+  width: 1.4em;
+  height: 1.4em;
+  place-items: center;
+  border: 1px solid #cf9b57;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #fff8e6, #f5d297);
+  color: #974426;
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 62%), var(--shadow-sm);
+}
+
+.venue-medal .fa-medal {
+  font-size: 0.68em;
 }
 
 .review-badge {
@@ -72,7 +103,7 @@ main > .section > .container {
   display: block;
   margin-bottom: 0.65rem;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(3rem, 15vw, 7rem);
+  font-size: clamp(3rem, 8.2vw, 7.15rem);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -95,9 +126,31 @@ main > .section > .container {
 
 .hero-summary {
   max-width: 37rem;
-  margin: 0 0 1.5rem;
   color: var(--text-secondary);
   font-size: clamp(1rem, 2vw, 1.18rem);
+}
+
+.hero-visual {
+  grid-area: visual;
+  width: min(100%, 32rem);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d7dfe9;
+  border-radius: var(--border-radius-lg);
+  background: #ffffff;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-visual figcaption {
+  padding: 0.55rem 0.85rem;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
 }
 
 .hero-links .button:not(.is-dark) {
@@ -155,6 +208,20 @@ main > .section > .container {
 @media screen and (max-width: 1024px) {
   .hero-stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .hero-lead {
+    grid-template-areas:
+      'copy'
+      'links'
+      'visual';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-name {
+    font-size: clamp(3rem, 15vw, 7rem);
   }
 }
 
