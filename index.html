@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="benchmark.css">
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script defer src="static/js/index.js"></script>
+  <script defer src="benchmark-data.js"></script>
+  <script defer src="benchmark.js"></script>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main navigation">
@@ -206,24 +209,45 @@
           <div><strong>26.65%</strong><span>Grounding Average R@1</span></div>
           <div><strong>5.44%</strong><span>Detection Average mAP</span></div>
         </div>
-        <div class="results-table-card">
-          <h3 id="sft-heading">Supervised Fine-Tuning on MMA-MTU</h3>
-          <p class="table-note">Fine-tuning Qwen3.5-4B on MMA-MTU improved the representative metrics below across all five tasks.</p>
-          <div class="table-scroll compact-results" tabindex="0" role="region" aria-labelledby="sft-heading">
-            <table class="benchmark-table">
-              <thead>
-                <tr><th scope="col">Task</th><th scope="col">Metric</th><th scope="col">Base</th><th scope="col">Fine-Tuned</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Recognition</th><td>Accuracy</td><td>30.65</td><td>59.98</td></tr>
-                <tr><th scope="row">Temporal Reasoning</th><td>Accuracy</td><td>64.12</td><td>86.46</td></tr>
-                <tr><th scope="row">Grounding</th><td>Average R@1</td><td>3.93</td><td>30.27</td></tr>
-                <tr><th scope="row">Detection</th><td>Average mAP</td><td>1.48</td><td>2.41</td></tr>
-                <tr><th scope="row">Description</th><td>CLIP Score</td><td>52.25</td><td>60.36</td></tr>
-              </tbody>
-            </table>
+        <section class="results-table-card benchmark-explorer" aria-labelledby="benchmark-heading">
+          <div class="benchmark-header">
+            <h3 id="benchmark-heading">Benchmark Explorer</h3>
+            <a id="benchmark-source" href="MA_Grounding_Benchmark_ICLR_2027_Rebuttal_Version.pdf#page=8" target="_blank" rel="noopener">Table 2 in the paper</a>
           </div>
-        </div>
+          <div id="benchmark-interactive" hidden>
+            <div class="benchmark-views" role="group" aria-label="Result view">
+              <button type="button" data-benchmark-view="overall" aria-pressed="true">Overall</button>
+              <button type="button" data-benchmark-view="subtasks" aria-pressed="false">Subtasks</button>
+              <button type="button" data-benchmark-view="labelFree" aria-pressed="false">Label vs. Label-Free</button>
+              <button type="button" data-benchmark-view="fineTuning" aria-pressed="false">Fine-Tuning</button>
+            </div>
+            <div class="benchmark-controls">
+              <label for="benchmark-metric"><span id="benchmark-metric-label">Metric</span><select id="benchmark-metric"></select></label>
+              <label id="benchmark-model-field" for="benchmark-model" hidden>Model<select id="benchmark-model"></select></label>
+            </div>
+            <div class="benchmark-panel-heading" aria-live="polite" aria-atomic="true">
+              <h4 id="benchmark-chart-title"></h4>
+              <p id="benchmark-chart-note"></p>
+            </div>
+            <div id="benchmark-legend" class="benchmark-legend"></div>
+            <div class="benchmark-plot" aria-labelledby="benchmark-chart-title" role="region">
+              <div id="benchmark-axis" class="benchmark-axis" aria-hidden="true"></div>
+              <ul id="benchmark-chart" class="benchmark-chart"></ul>
+            </div>
+            <button id="benchmark-more" class="benchmark-more" type="button" aria-controls="benchmark-chart" aria-expanded="false" hidden>Show all</button>
+            <details class="benchmark-details">
+              <summary>View exact values</summary>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Exact values for the selected benchmark metric">
+                <table class="benchmark-table">
+                  <caption id="benchmark-table-caption" class="is-sr-only"></caption>
+                  <thead id="benchmark-table-head"></thead>
+                  <tbody id="benchmark-table-body"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+          <noscript><p>Read Tables 2, 10, 16, and 17 in the paper for the full results.</p></noscript>
+        </section>
         <figure class="figure-card">
           <a href="figures/mma-mtu-description.png" target="_blank" rel="noopener" aria-label="Open the full-size description example">
             <img src="figures/mma-mtu-description.png" width="2000" height="1045" loading="lazy" alt="Five annotated micro-actions compared with predictions from three models on the same street-interview clip">
@@ -271,10 +295,14 @@
             <i class="fas fa-copy" aria-hidden="true"></i><span class="copy-text" aria-live="polite">Copy</span>
           </button>
         </div>
-        <pre id="bibtex-code"><code>@misc{mmamtu2027,
-  title = {{MMA-MTU}: Benchmarking Multi-Task Micro-Action Understanding},
-  howpublished = {International Conference on Learning Representations (ICLR)},
-  year = {2027}
+        <p><a href="https://openreview.net/forum?id=39GDtYveGE" target="_blank" rel="noopener">OpenReview submission</a></p>
+        <pre id="bibtex-code"><code>@inproceedings{anonymous2026mmamtu,
+  title={{MMA}-{MTU}: Benchmarking Multi-Task Micro-Action Understanding},
+  author={Anonymous},
+  booktitle={Submitted to The Fifteenth International Conference on Learning Representations},
+  year={2026},
+  url={https://openreview.net/forum?id=39GDtYveGE},
+  note={under review}
 }</code></pre>
       </div>
     </section>

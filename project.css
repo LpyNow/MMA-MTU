@@ -189,10 +189,6 @@ main > .section > .container {
   grid-column: 1 / -1;
 }
 
-.compact-results .benchmark-table {
-  width: max-content;
-}
-
 .bibtex-header .title {
   margin-bottom: 0;
 }
@@ -244,6 +240,14 @@ main > .section > .container {
   .hero-links .button {
     width: auto;
     margin: 0 !important;
+  }
+
+  .scroll-to-top {
+    right: 0.25rem;
+    bottom: 0.85rem;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.9rem;
   }
 }
 
