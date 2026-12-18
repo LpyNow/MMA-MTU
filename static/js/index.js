@@ -151,7 +151,7 @@ function setupHuggingFaceLikeCount() {
     return;
   }
 
-  window.fetch(HUGGING_FACE_DATASET_API_URL)
+  window.fetch(countElement.dataset.countUrl || HUGGING_FACE_DATASET_API_URL)
     .then((response) => {
       if (!response.ok) {
         throw new Error('Unable to load Hugging Face dataset metadata');
@@ -181,7 +181,7 @@ function setupGitHubStarCount() {
     return;
   }
 
-  window.fetch(GITHUB_STAR_BADGE_JSON_URL)
+  window.fetch(countElement.dataset.countUrl || GITHUB_STAR_BADGE_JSON_URL)
     .then((response) => {
       if (!response.ok) {
         throw new Error('Unable to load GitHub star badge');
